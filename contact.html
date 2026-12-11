@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en">
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
@@ -9,19 +9,18 @@
 
   <!-- Bunny Fonts -->
   <link rel="preconnect" href="https://fonts.bunny.net"/>
-  <link href="https://fonts.bunny.net/css?family=instrument-serif:400,400i|inter:300,400,500,600,700|dm-mono:400,500,700&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.bunny.net/css?family=plus-jakarta-sans:500,600,700|inter:400,500,600,700&display=swap" rel="stylesheet"/>
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
-      darkMode: ['selector', '[data-theme="dark"]'],
       theme: {
         extend: {
           fontFamily: {
-            serif: ['"Instrument Serif"', 'Georgia', 'serif'],
+            serif: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
             sans: ['Inter', 'system-ui', 'sans-serif'],
-            mono: ['"DM Mono"', 'monospace'],
+            mono: ['Inter', 'system-ui', 'sans-serif'],
           },
           colors: {
             brand: {
@@ -71,9 +70,6 @@
       </nav>
 
       <div class="hidden md:flex items-center gap-4">
-        <button id="theme-toggle-btn" class="w-10 h-10 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center transition-all" aria-label="Toggle Theme" title="Toggle Dark/Light Mode">
-          <i class="fa-solid fa-moon text-slate-600 text-sm"></i>
-        </button>
 
         <a href="tel:03000340036" class="btn-primary text-xs py-2.5">
           <i class="fa-solid fa-phone text-xs"></i>

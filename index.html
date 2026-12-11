@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,30 +7,27 @@
   <meta name="description" content="Enlyst Smart Recruiting partners with founders, boards, and HR leaders for executive search, RPO, calibrated candidate screening, and workforce advisory across Pakistan and global teams.">
   <link rel="icon" href="assets/images/logo/enlyst-favicon.svg" type="image/svg+xml">
 
-  <!-- Bunny Fonts (Official Brand Guideline Spec & Pakistan-Safe) -->
+  <!-- Bunny Fonts (Corporate Sans: Plus Jakarta Sans + Inter) -->
   <link rel="preconnect" href="https://fonts.bunny.net">
-  <link href="https://fonts.bunny.net/css?family=instrument-serif:400,400i|inter:300,400,500,600,700|dm-mono:400,500&display=swap" rel="stylesheet">
+  <link href="https://fonts.bunny.net/css?family=plus-jakarta-sans:500,600,700|inter:400,500,600,700&display=swap" rel="stylesheet">
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
-      darkMode: ['selector', '[data-theme="dark"]'],
       theme: {
         extend: {
           fontFamily: {
-            serif: ['"Instrument Serif"', 'Georgia', 'serif'],
+            serif: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
             sans: ['Inter', 'system-ui', 'sans-serif'],
-            mono: ['"DM Mono"', 'monospace'],
+            mono: ['Inter', 'system-ui', 'sans-serif'],
           },
           colors: {
             brand: {
               blue: '#2D5BE3',
-              green: '#1A7A4A',
-              amber: '#C4620A',
-              purple: '#6B3FA0',
-              obsidian: '#111111',
-              offwhite: '#F7F6F3',
+              navy: '#1E3A8A',
+              obsidian: '#0F172A',
+              surface: '#F8FAFC',
             }
           }
         }
@@ -44,283 +41,243 @@
   <!-- Custom Master Stylesheet -->
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
-<body class="selection:bg-[#2D5BE3] selection:text-white">
+<body class="bg-white text-[#0F172A] selection:bg-[#2D5BE3] selection:text-white">
 
   <!-- ==================== NAVIGATION BAR ==================== -->
-  <header class="sticky top-0 z-50 navbar-blur border-b transition-colors duration-300">
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
       
       <!-- Brand Logo -->
-      <a href="index.html" class="flex items-center gap-3 group">
-        <img src="assets/images/logo/enlyst-primary-light.svg" alt="enlyst" class="h-9 transition-transform duration-300 group-hover:scale-105" id="nav-brand-logo">
+      <a href="index.html" class="flex items-center gap-3">
+        <img src="assets/images/logo/enlyst-primary-light.svg" alt="enlyst" class="h-8" id="nav-brand-logo">
       </a>
 
       <!-- Desktop Navigation Links -->
-      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
-        <a href="index.html" class="text-blue-400 font-semibold border-b-2 border-[#2D5BE3] pb-1">Home</a>
-        <a href="about.html" class="hover:text-[#507CF8] transition-colors">About</a>
-        <a href="services.html" class="hover:text-[#507CF8] transition-colors">Services</a>
-        <a href="foundation.html" class="hover:text-[#507CF8] transition-colors">Foundation</a>
-        <a href="blog.html" class="hover:text-[#507CF8] transition-colors">Blog</a>
-        <a href="contact.html" class="hover:text-[#507CF8] transition-colors">Contact</a>
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600">
+        <a href="index.html" class="text-[#2D5BE3] font-semibold">Home</a>
+        <a href="about.html" class="hover:text-[#2D5BE3] transition-colors">About</a>
+        <a href="services.html" class="hover:text-[#2D5BE3] transition-colors">Services</a>
+        <a href="foundation.html" class="hover:text-[#2D5BE3] transition-colors">Foundation</a>
+        <a href="blog.html" class="hover:text-[#2D5BE3] transition-colors">Blog</a>
+        <a href="contact.html" class="hover:text-[#2D5BE3] transition-colors">Contact</a>
       </nav>
 
-      <!-- Action Items & CTAs -->
-      <div class="hidden md:flex items-center gap-4">
-        <button id="theme-toggle-btn" class="w-10 h-10 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center transition-all" aria-label="Toggle Theme" title="Switch Light / Dark Appearance">
-          <i class="fa-solid fa-moon text-slate-600 text-sm"></i>
-        </button>
-
-        <a href="contact.html" class="btn-primary">
+      <!-- Primary Action CTA -->
+      <div class="hidden md:flex items-center">
+        <a href="contact.html" class="btn-primary text-sm">
           <span>Contact Us</span>
           <i class="fa-solid fa-arrow-right text-xs"></i>
         </a>
       </div>
 
       <!-- Mobile Hamburger Button -->
-      <div class="flex items-center gap-2 md:hidden">
-        <button id="mobile-menu-toggle" class="p-2 text-slate-300 hover:text-white focus:outline-none">
+      <div class="flex items-center md:hidden">
+        <button id="mobile-menu-toggle" class="p-2 text-slate-700 hover:text-[#2D5BE3] focus:outline-none">
           <i class="fa-solid fa-bars text-xl"></i>
         </button>
       </div>
     </div>
 
     <!-- Mobile Drawer Navigation -->
-    <div id="mobile-menu" class="hidden md:hidden px-6 pt-4 pb-8 space-y-4 border-b border-white/10 bg-[#0A0D14]">
-      <a href="index.html" class="block text-blue-400 font-bold py-1">Home</a>
-      <a href="about.html" class="block text-slate-200 hover:text-[#507CF8] py-1">About Us</a>
-      <a href="services.html" class="block text-slate-200 hover:text-[#507CF8] py-1">Services</a>
-      <a href="foundation.html" class="block text-slate-200 hover:text-[#507CF8] py-1">Foundation</a>
-      <a href="blog.html" class="block text-slate-200 hover:text-[#507CF8] py-1">Blog</a>
-      <a href="contact.html" class="block text-slate-200 hover:text-[#507CF8] py-1">Contact</a>
-      <div class="pt-4">
-        <a href="contact.html" class="btn-primary w-full py-3 text-center">
+    <div id="mobile-menu" class="hidden md:hidden px-6 pt-4 pb-8 space-y-4 border-b border-slate-200 bg-white">
+      <a href="index.html" class="block text-[#2D5BE3] font-semibold py-1">Home</a>
+      <a href="about.html" class="block text-slate-700 hover:text-[#2D5BE3] py-1">About Us</a>
+      <a href="services.html" class="block text-slate-700 hover:text-[#2D5BE3] py-1">Services</a>
+      <a href="foundation.html" class="block text-slate-700 hover:text-[#2D5BE3] py-1">Foundation</a>
+      <a href="blog.html" class="block text-slate-700 hover:text-[#2D5BE3] py-1">Blog</a>
+      <a href="contact.html" class="block text-slate-700 hover:text-[#2D5BE3] py-1">Contact</a>
+      <div class="pt-3">
+        <a href="contact.html" class="btn-primary w-full py-3 text-center text-sm">
           Contact Us
         </a>
       </div>
     </div>
   </header>
 
-  <!-- ==================== HERO SECTION: EXECUTIVE SEARCH & HUMAN TALENT ==================== -->
-  <section class="editorial-hero-bg relative pt-12 pb-20 border-b border-white/10 overflow-hidden">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
-      
-      <!-- Top Credential Pill & Audience Switcher -->
-      <div class="flex flex-col sm:flex-row items-center justify-between gap-4 mb-10">
-        
-        <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/5 border border-white/10">
-          <span class="w-2 h-2 rounded-full bg-[#2D5BE3]"></span>
-          <span class="text-xs font-semibold text-slate-300 tracking-wide">
-            Executive Search · Recruitment Process Outsourcing · People Advisory
-          </span>
-        </div>
+  <!-- ==================== FIRST VIEW HERO: EXECUTIVE RECRUITING ==================== -->
+  <section class="bg-[#F8FAFC] pt-12 pb-16 border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-        <!-- Audience Switcher: Hiring Leaders vs Candidates -->
-        <div class="inline-flex p-1 rounded-xl bg-slate-900/90 border border-white/10 shadow-sm">
-          <button id="persona-employer-btn" class="px-4 py-1.5 rounded-lg text-xs font-semibold transition-all bg-[#2D5BE3] text-white shadow">
+      <!-- Audience Switcher Bar -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8 pb-6 border-b border-slate-200">
+        <p class="text-xs font-semibold uppercase tracking-[0.14em] text-slate-500">
+          Executive Search · Recruitment Process Outsourcing · People Advisory
+        </p>
+
+        <div class="inline-flex p-1 rounded-lg bg-white border border-slate-200 shadow-sm self-start sm:self-auto">
+          <button id="persona-employer-btn" class="px-4 py-1.5 rounded-md text-xs font-semibold transition-all bg-[#2D5BE3] text-white shadow-sm">
             For Hiring Leaders
           </button>
-          <button id="persona-candidate-btn" class="px-4 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-slate-200 transition-all">
+          <button id="persona-candidate-btn" class="px-4 py-1.5 rounded-md text-xs font-semibold text-slate-600 hover:text-[#0F172A] transition-all">
             For Candidates
           </button>
         </div>
       </div>
 
-      <!-- Hero Main Grid -->
+      <!-- Main Hero Split -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
         
-        <!-- Hero Text & Direct Search Bar (7 cols) -->
-        <div class="lg:col-span-7 text-left space-y-6">
-          <h1 id="hero-headline" class="text-4xl sm:text-6xl font-serif leading-[1.08] text-white">
-            Hiring leadership and specialist talent with <span class="italic text-[#507CF8] font-serif">rigour, not guesswork.</span>
+        <!-- Left: Clear Executive Copy + Mandate Search (7 cols) -->
+        <div class="lg:col-span-7 space-y-6">
+          <h1 id="hero-headline" class="text-4xl sm:text-5xl lg:text-[3.35rem] font-bold text-[#0F172A] leading-[1.12] tracking-tight">
+            Executive Search and Talent Advisory Built for <span class="text-[#2D5BE3]">Lasting Impact</span>.
           </h1>
 
-          <p id="hero-subtitle" class="text-lg text-slate-300 font-normal leading-relaxed max-w-2xl">
-            <strong>Enlyst Smart Recruiting</strong> partners with founders, boards, and HR teams across Lahore, Islamabad, Karachi, and global markets to deliver calibrated shortlists, executive search, and full-cycle RPO — built around human accountability.
+          <p id="hero-subtitle" class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl">
+            Enlyst Smart Recruiting partners with founders, boards, and HR teams across Lahore, Islamabad, Karachi, and global markets to deliver calibrated shortlists, leadership search, and full-cycle RPO.
           </p>
 
-          <!-- Direct Recruiting Role & Practice Finder -->
-          <div class="glass-panel p-4 max-w-2xl border-white/10">
-            <label for="hero-search-role" class="text-xs font-semibold uppercase tracking-wider text-slate-400 block mb-2.5">
-              Search Active Mandates &amp; Talent Practice Areas
-            </label>
-            <div class="flex flex-col sm:flex-row gap-2.5">
-              <div class="relative flex-1">
-                <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
-                <input id="hero-search-role" type="text" placeholder="Role title, e.g. VP Engineering, Finance Lead, AI..." class="w-full pl-9 pr-3 py-2.5 rounded-lg bg-slate-900 border border-white/10 text-sm text-slate-100 focus:outline-none focus:border-[#2D5BE3]">
-              </div>
-              <button onclick="executeHeroSearch()" class="btn-primary px-5 py-2.5 text-sm whitespace-nowrap">
-                Explore Mandates
-              </button>
+          <!-- Clean Inline Role Search Box -->
+          <div class="bg-white p-2 rounded-xl border border-slate-300 shadow-sm flex flex-col sm:flex-row gap-2 max-w-xl">
+            <div class="relative flex-1 flex items-center">
+              <i class="fa-solid fa-magnifying-glass text-slate-400 text-xs ml-3.5 mr-2.5"></i>
+              <input id="hero-search-role" type="text" placeholder="Search open mandates, discipline, or city..." class="w-full py-2 pr-3 text-sm text-[#0F172A] placeholder-slate-400 border-0 focus:ring-0 focus:shadow-none bg-transparent">
             </div>
-            <div class="flex flex-wrap items-center gap-2 mt-3 text-[11px] text-slate-400">
-              <span class="font-medium">Key Practices:</span>
-              <a href="#rpo-talent" class="px-2.5 py-0.5 rounded-full bg-white/5 border border-white/10 hover:border-[#2D5BE3] transition">Executive Search</a>
-              <a href="#rpo-talent" class="px-2.5 py-0.5 rounded-full bg-white/5 border border-white/10 hover:border-[#2D5BE3] transition">Full-Cycle RPO</a>
-              <a href="#sniper-ai" class="px-2.5 py-0.5 rounded-full bg-white/5 border border-white/10 hover:border-[#2D5BE3] transition">Behavioural Vetting</a>
-              <a href="services.html#training" class="px-2.5 py-0.5 rounded-full bg-white/5 border border-white/10 hover:border-[#2D5BE3] transition">Google Career Consortium</a>
-            </div>
+            <button onclick="executeHeroSearch()" class="btn-primary px-5 py-2.5 text-sm whitespace-nowrap">
+              Search Mandates
+            </button>
           </div>
 
-          <!-- Hero Buttons -->
-          <div class="flex flex-wrap items-center gap-4 pt-2">
-            <button id="hero-primary-cta" onclick="openModal('consultation-modal')" class="btn-primary px-7 py-3.5 text-sm">
-              <span>Request a Hiring Mandate</span>
+          <!-- Primary & Secondary Actions -->
+          <div class="flex flex-wrap items-center gap-3.5 pt-1">
+            <button id="hero-primary-cta" onclick="openModal('consultation-modal')" class="btn-primary px-6 py-3 text-sm">
+              <span>Request a Hiring Consultation</span>
               <i class="fa-solid fa-arrow-right text-xs"></i>
             </button>
-            <button onclick="openApplyModal('')" class="btn-secondary px-6 py-3.5 text-sm">
-              <i class="fa-solid fa-file-arrow-up text-[#507CF8]"></i>
-              <span>Submit Candidate CV</span>
+            <button onclick="openApplyModal('')" class="btn-secondary px-6 py-3 text-sm">
+              <i class="fa-solid fa-file-arrow-up text-[#2D5BE3]"></i>
+              <span>Submit Your CV</span>
             </button>
           </div>
 
-          <!-- Recruiting Guarantees -->
-          <div class="flex flex-wrap items-center gap-6 pt-2 text-xs text-slate-400">
-            <span class="flex items-center gap-1.5">
-              <i class="fa-solid fa-circle-check text-[#507CF8]"></i> 15%–35% Hiring Cost Saved
+          <!-- Straightforward Guarantees -->
+          <div class="flex flex-wrap items-center gap-x-6 gap-y-2 pt-2 text-xs font-medium text-slate-600">
+            <span class="flex items-center gap-2">
+              <i class="fa-solid fa-check text-[#2D5BE3]"></i> 15%–35% Hiring Cost Saved
             </span>
-            <span class="flex items-center gap-1.5">
-              <i class="fa-solid fa-circle-check text-emerald-400"></i> 90-Day Replacement Guarantee
+            <span class="flex items-center gap-2">
+              <i class="fa-solid fa-check text-[#2D5BE3]"></i> 90-Day Placement Guarantee
             </span>
-            <span class="flex items-center gap-1.5">
-              <i class="fa-solid fa-circle-check text-amber-400"></i> EOBI &amp; Compliance Ready
+            <span class="flex items-center gap-2">
+              <i class="fa-solid fa-check text-[#2D5BE3]"></i> EOBI &amp; Compliance Ready
             </span>
           </div>
         </div>
 
-        <!-- Hero Editorial Portrait & Placement Record (5 cols) -->
-        <div class="lg:col-span-5 relative">
-          <div class="glass-panel p-2.5 border-white/10 relative overflow-hidden">
-            <div class="relative rounded-xl overflow-hidden">
-              <img src="assets/images/hero.jpg" alt="Enlyst executive recruiting partners reviewing talent mandates" class="w-full h-[450px] object-cover object-center transform hover:scale-105 transition-transform duration-700">
-              
-              <!-- Soft Bottom Caption Scrim -->
-              <div class="absolute inset-0 bg-gradient-to-t from-[#0A0D14]/90 via-[#0A0D14]/20 to-transparent"></div>
-
-              <!-- Editorial Recruiting Outcome Card -->
-              <div class="photo-overlay-card absolute bottom-4 left-4 right-4 bg-[#0A0D14]/85 backdrop-blur-md p-4 rounded-xl border border-white/15 shadow-lg">
-                <div class="flex items-center justify-between mb-1.5">
-                  <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-emerald-300 uppercase tracking-wider">
-                    <i class="fa-solid fa-award"></i> Audited Placement Outcome
-                  </span>
-                  <span class="text-[11px] text-slate-200 font-mono">90-Day Review</span>
-                </div>
-                <h4 class="text-base font-serif text-white mb-0.5">Recruitment Process Outsourcing (RPO)</h4>
-                <p class="text-xs text-slate-200">Calibrated candidate shortlists &amp; retention support • <strong class="text-emerald-300">95% Manager Satisfaction</strong></p>
+        <!-- Right: Clean Corporate Photography Frame (5 cols) -->
+        <div class="lg:col-span-5">
+          <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+            <img src="assets/images/hero.jpg" alt="Enlyst recruiting leadership consultation" class="w-full h-[380px] object-cover object-center">
+            <div class="p-4 border-t border-slate-200 bg-white flex items-center justify-between gap-4">
+              <div>
+                <p class="text-xs font-semibold text-[#0F172A]">Audited 90-Day Placement Standard</p>
+                <p class="text-xs text-slate-500 mt-0.5">95% rated strong or excellent by hiring managers</p>
               </div>
-            </div>
-          </div>
-
-          <!-- Editorial Office Stamp -->
-          <div class="hidden sm:flex absolute -top-4 -left-5 glass-panel px-4 py-2.5 border-white/10 items-center gap-3">
-            <div class="w-9 h-9 rounded-lg bg-[#2D5BE3]/15 flex items-center justify-center text-[#507CF8]">
-              <i class="fa-solid fa-user-tie"></i>
-            </div>
-            <div>
-              <div class="text-xs font-bold text-slate-100">Enlyst Smart Recruiting</div>
-              <div class="text-[11px] text-slate-400">Lahore · Islamabad · Global</div>
+              <span class="text-xs font-bold text-[#2D5BE3] bg-[#EFF6FF] border border-[#BFDBFE] px-2.5 py-1 rounded-md whitespace-nowrap">
+                Lahore · Global
+              </span>
             </div>
           </div>
         </div>
 
       </div>
 
-      <!-- Audited Recruiting Metrics Bar -->
-      <div class="mt-16 grid grid-cols-2 md:grid-cols-4 gap-6 pt-8 border-t border-white/10">
-        <div class="text-center sm:text-left">
-          <div class="text-3xl sm:text-4xl font-serif text-[#507CF8]">−24%</div>
-          <div class="text-xs text-slate-400 mt-1">Average Time-to-Hire Reduction</div>
+      <!-- First-View Executive Metrics Strip -->
+      <div class="mt-14 pt-8 border-t border-slate-200 grid grid-cols-2 md:grid-cols-4 gap-6">
+        <div class="md:border-r md:border-slate-200 md:pr-6">
+          <div class="text-3xl font-bold text-[#0F172A]">−24%</div>
+          <div class="text-xs text-slate-600 mt-1">Average Time-to-Hire Reduction</div>
         </div>
-        <div class="text-center sm:text-left">
-          <div class="text-3xl sm:text-4xl font-serif text-emerald-400">95%</div>
-          <div class="text-xs text-slate-400 mt-1">Quality of Hire (90-Day Rating)</div>
+        <div class="md:border-r md:border-slate-200 md:pr-6">
+          <div class="text-3xl font-bold text-[#2D5BE3]">95%</div>
+          <div class="text-xs text-slate-600 mt-1">Quality of Hire (90-Day Review)</div>
         </div>
-        <div class="text-center sm:text-left">
-          <div class="text-3xl sm:text-4xl font-serif text-amber-400">&lt;4%</div>
-          <div class="text-xs text-slate-400 mt-1">Early Turnover (vs 20% Industry)</div>
+        <div class="md:border-r md:border-slate-200 md:pr-6">
+          <div class="text-3xl font-bold text-[#0F172A]">&lt;4%</div>
+          <div class="text-xs text-slate-600 mt-1">Early Turnover (vs 20% Industry Avg)</div>
         </div>
-        <div class="text-center sm:text-left">
-          <div class="text-3xl sm:text-4xl font-serif text-purple-400">350+</div>
-          <div class="text-xs text-slate-400 mt-1">Organisations Served Over 6 Years</div>
+        <div>
+          <div class="text-3xl font-bold text-[#0F172A]">350+</div>
+          <div class="text-xs text-slate-600 mt-1">Organisations Served Over 6 Years</div>
         </div>
       </div>
 
     </div>
   </section>
 
-  <!-- ==================== ORGANISATIONS WE HAVE PLACED FOR ==================== -->
-  <section class="py-12 border-b border-white/10 bg-[#07090F]">
+  <!-- ==================== CLIENT ORGANISATIONS ==================== -->
+  <section class="py-10 bg-white border-b border-slate-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <p class="text-xs font-semibold uppercase tracking-widest text-slate-400 text-center mb-6">
-        Trusted by Hiring Teams Across Pakistan &amp; International Employers
+      <p class="text-xs font-semibold uppercase tracking-widest text-slate-500 text-center mb-6">
+        Trusted by Employers Across Pakistan &amp; International Growth Teams
       </p>
-      <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-5 text-sm font-serif text-slate-300">
-        <span class="px-4 py-2 rounded-xl bg-white/5 border border-white/10">Alchemative</span>
-        <span class="px-4 py-2 rounded-xl bg-white/5 border border-white/10">Brickclay</span>
-        <span class="px-4 py-2 rounded-xl bg-white/5 border border-white/10">Paradigm</span>
-        <span class="px-4 py-2 rounded-xl bg-white/5 border border-white/10">Speridian Technologies</span>
-        <span class="px-4 py-2 rounded-xl bg-white/5 border border-white/10">Xeven Solutions</span>
-        <span class="px-4 py-2 rounded-xl bg-white/5 border border-white/10">Lambda Logics</span>
-        <span class="px-4 py-2 rounded-xl bg-white/5 border border-white/10">Eccountant</span>
-        <span class="px-4 py-2 rounded-xl bg-white/5 border border-white/10">Karkao Studios</span>
-        <span class="px-4 py-2 rounded-xl bg-white/5 border border-white/10">Orcalo</span>
-        <span class="px-4 py-2 rounded-xl bg-white/5 border border-white/10">White Leaf</span>
-        <span class="px-4 py-2 rounded-xl bg-white/5 border border-white/10">Swift Securities</span>
-        <span class="px-4 py-2 rounded-xl bg-white/5 border border-white/10">Adex 360</span>
+      <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-4 text-sm font-semibold text-slate-700">
+        <span class="px-4 py-2 rounded-lg bg-[#F8FAFC] border border-slate-200">Alchemative</span>
+        <span class="px-4 py-2 rounded-lg bg-[#F8FAFC] border border-slate-200">Brickclay</span>
+        <span class="px-4 py-2 rounded-lg bg-[#F8FAFC] border border-slate-200">Paradigm</span>
+        <span class="px-4 py-2 rounded-lg bg-[#F8FAFC] border border-slate-200">Speridian Technologies</span>
+        <span class="px-4 py-2 rounded-lg bg-[#F8FAFC] border border-slate-200">Xeven Solutions</span>
+        <span class="px-4 py-2 rounded-lg bg-[#F8FAFC] border border-slate-200">Lambda Logics</span>
+        <span class="px-4 py-2 rounded-lg bg-[#F8FAFC] border border-slate-200">Eccountant</span>
+        <span class="px-4 py-2 rounded-lg bg-[#F8FAFC] border border-slate-200">Karkao Studios</span>
+        <span class="px-4 py-2 rounded-lg bg-[#F8FAFC] border border-slate-200">Orcalo</span>
+        <span class="px-4 py-2 rounded-lg bg-[#F8FAFC] border border-slate-200">White Leaf</span>
+        <span class="px-4 py-2 rounded-lg bg-[#F8FAFC] border border-slate-200">Swift Securities</span>
+        <span class="px-4 py-2 rounded-lg bg-[#F8FAFC] border border-slate-200">Adex 360</span>
       </div>
     </div>
   </section>
 
-  <!-- ==================== ACTIVE MANDATES & VETTED CANDIDATE BENCH ==================== -->
-  <section id="opportunities" class="py-24 border-b border-white/10">
+  <!-- ==================== OPEN MANDATES & VETTED CANDIDATE BENCH ==================== -->
+  <section id="opportunities" class="py-20 bg-white border-b border-slate-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       
       <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
-        <div class="space-y-3 max-w-2xl">
-          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-[#2D5BE3]/10 text-blue-400 border border-[#2D5BE3]/20 uppercase tracking-wider">
-            <i class="fa-solid fa-briefcase"></i> Current Search Mandates
-          </span>
-          <h2 class="text-3xl sm:text-5xl font-serif text-white">
-            Open Positions &amp; <span class="italic text-[#507CF8]">Vetted Talent Dossiers</span>
+        <div class="space-y-2.5 max-w-2xl">
+          <p class="text-xs font-semibold uppercase tracking-widest text-[#2D5BE3]">
+            Current Search Mandates
+          </p>
+          <h2 class="text-3xl sm:text-4xl font-bold text-[#0F172A]">
+            Open Positions &amp; Vetted Candidate Dossiers
           </h2>
-          <p class="text-slate-300 text-sm sm:text-base">
-            Explore active leadership and specialist searches managed by Enlyst recruiters, or review anonymised dossiers of pre-vetted candidates ready for confidential introduction.
+          <p class="text-slate-600 text-sm sm:text-base">
+            Explore active searches managed by Enlyst recruiters, or review anonymised profiles of pre-vetted leaders available for confidential introduction.
           </p>
         </div>
 
         <!-- View Switcher: Open Positions vs Vetted Candidates -->
-        <div class="inline-flex rounded-xl border border-white/10 bg-white/5 p-1 self-start lg:self-auto">
-          <button class="view-toggle-btn px-4 py-2 rounded-lg text-xs font-semibold border border-[#2D5BE3] text-[#507CF8] bg-blue-500/10 transition" data-view="jobs">
+        <div class="inline-flex rounded-lg border border-slate-200 bg-[#F8FAFC] p-1 self-start lg:self-auto">
+          <button class="view-toggle-btn px-4 py-2 rounded-md text-xs font-semibold border border-[#2D5BE3] text-[#2D5BE3] bg-white shadow-sm transition" data-view="jobs">
             Open Mandates (6)
           </button>
-          <button class="view-toggle-btn px-4 py-2 rounded-lg text-xs font-semibold border border-transparent text-slate-400 hover:text-slate-200 transition" data-view="talent">
+          <button class="view-toggle-btn px-4 py-2 rounded-md text-xs font-semibold border border-transparent text-slate-600 hover:text-[#0F172A] transition" data-view="talent">
             Vetted Candidates (4)
           </button>
         </div>
       </div>
 
       <!-- Filter & Search Controls -->
-      <div class="glass-panel p-6 sm:p-8 border-white/10">
+      <div class="bg-[#F8FAFC] p-6 sm:p-8 rounded-xl border border-slate-200">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
           <div class="relative w-full md:w-80">
             <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
-            <input id="job-search-input" type="text" placeholder="Filter by role, skill, or city..." class="w-full pl-9 pr-3 py-2 rounded-lg bg-slate-900 border border-white/10 text-xs text-slate-100 focus:outline-none focus:border-[#2D5BE3]">
+            <input id="job-search-input" type="text" placeholder="Filter by role, skill, or city..." class="w-full pl-9 pr-3 py-2 rounded-lg bg-white border border-slate-300 text-xs text-[#0F172A] focus:outline-none focus:border-[#2D5BE3]">
           </div>
 
           <div class="flex flex-wrap items-center gap-2">
             <button class="job-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-[#2D5BE3] text-white transition" data-category="all">
               All Disciplines
             </button>
-            <button class="job-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white/5 text-slate-300 hover:bg-white/10 transition" data-category="executive">
+            <button class="job-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:border-[#2D5BE3] transition" data-category="executive">
               Leadership
             </button>
-            <button class="job-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white/5 text-slate-300 hover:bg-white/10 transition" data-category="tech">
+            <button class="job-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:border-[#2D5BE3] transition" data-category="tech">
               Engineering &amp; AI
             </button>
-            <button class="job-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white/5 text-slate-300 hover:bg-white/10 transition" data-category="finance">
+            <button class="job-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:border-[#2D5BE3] transition" data-category="finance">
               Finance
             </button>
-            <button class="job-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white/5 text-slate-300 hover:bg-white/10 transition" data-category="marketing">
+            <button class="job-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:border-[#2D5BE3] transition" data-category="marketing">
               Growth
             </button>
           </div>
@@ -345,28 +302,27 @@
   </section>
 
   <!-- ==================== CORE RECRUITING & HR ADVISORY SERVICES ==================== -->
-  <section id="rpo-talent" class="py-24 bg-[#07090F] border-b border-white/10 relative overflow-hidden">
+  <section id="rpo-talent" class="py-20 bg-[#F8FAFC] border-b border-slate-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center mb-16">
-        <div class="lg:col-span-7 space-y-4 text-left">
-          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-[#2D5BE3]/10 text-blue-400 border border-[#2D5BE3]/20 uppercase tracking-wider">
-            <i class="fa-solid fa-handshake"></i> Our Core Practice
-          </span>
-          <h2 class="text-3xl sm:text-5xl font-serif text-white">
-            Recruitment Process Outsourcing (RPO) &amp; <span class="italic text-[#507CF8]">Executive Search</span>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center mb-14">
+        <div class="lg:col-span-7 space-y-3 text-left">
+          <p class="text-xs font-semibold uppercase tracking-widest text-[#2D5BE3]">
+            Our Core Practice
+          </p>
+          <h2 class="text-3xl sm:text-4xl font-bold text-[#0F172A]">
+            Recruitment Process Outsourcing (RPO) &amp; Executive Search
           </h2>
-          <p class="text-slate-300 text-base leading-relaxed">
-            Enlyst Smart Recruiting has built an industry reputation for disciplined passive sourcing, bias-free candidate evaluation, and accountable long-term client partnerships across Lahore, Islamabad, Karachi, and remote global teams.
+          <p class="text-slate-600 text-base leading-relaxed">
+            Enlyst Smart Recruiting delivers disciplined passive sourcing, rubric-based candidate assessment, and accountable client partnerships across Lahore, Islamabad, Karachi, and global remote teams.
           </p>
         </div>
         <div class="lg:col-span-5">
-          <div class="graphic-frame border-white/10">
-            <img src="assets/images/services-training.jpg" alt="Enlyst RPO workshop and workforce assessment" class="h-60 w-full object-cover">
-            <div class="absolute inset-0 bg-gradient-to-t from-[#0A0D14]/85 via-[#0A0D14]/20 to-transparent"></div>
-            <div class="photo-overlay-card absolute bottom-0 inset-x-0 p-4 flex items-center justify-between">
-              <span class="text-xs font-semibold text-white">Full-Lifecycle RPO &amp; Advisory</span>
-              <span class="text-xs font-mono text-emerald-300 font-bold">95% 90-Day Rating</span>
+          <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+            <img src="assets/images/services-training.jpg" alt="Enlyst RPO workshop and workforce assessment" class="h-52 w-full object-cover">
+            <div class="p-3.5 border-t border-slate-200 flex items-center justify-between text-xs">
+              <span class="font-semibold text-[#0F172A]">Full-Lifecycle RPO &amp; Advisory</span>
+              <span class="font-semibold text-[#2D5BE3]">95% 90-Day Rating</span>
             </div>
           </div>
         </div>
@@ -377,60 +333,60 @@
         
         <div class="glass-panel p-6 flex flex-col justify-between">
           <div>
-            <div class="w-11 h-11 rounded-xl bg-[#2D5BE3]/15 text-[#507CF8] flex items-center justify-center text-lg mb-4">
+            <div class="w-10 h-10 rounded-lg bg-[#EFF6FF] text-[#2D5BE3] flex items-center justify-center text-base mb-4">
               <i class="fa-solid fa-user-check"></i>
             </div>
-            <h3 class="text-xl font-serif text-white mb-2">Executive Search &amp; Hiring</h3>
-            <p class="text-xs text-slate-300 leading-relaxed mb-4">
-              Dedicated passive headhunting, calibrated role specifications, behavioural rubric interviews, and anonymised candidate dossiers.
+            <h3 class="text-lg font-bold text-[#0F172A] mb-2">Executive Search &amp; Hiring</h3>
+            <p class="text-xs text-slate-600 leading-relaxed mb-4">
+              Passive headhunting, calibrated role specifications, behavioural rubric interviews, and anonymised candidate dossiers.
             </p>
           </div>
-          <a href="services.html#hiring" class="text-xs font-semibold text-[#507CF8] hover:underline">
+          <a href="services.html#hiring" class="text-xs font-semibold text-[#2D5BE3] hover:underline">
             Explore Search Process →
           </a>
         </div>
 
         <div class="glass-panel p-6 flex flex-col justify-between">
           <div>
-            <div class="w-11 h-11 rounded-xl bg-[#1A7A4A]/15 text-emerald-400 flex items-center justify-center text-lg mb-4">
+            <div class="w-10 h-10 rounded-lg bg-[#EFF6FF] text-[#2D5BE3] flex items-center justify-center text-base mb-4">
               <i class="fa-solid fa-people-arrows"></i>
             </div>
-            <h3 class="text-xl font-serif text-white mb-2">Full-Cycle RPO</h3>
-            <p class="text-xs text-slate-300 leading-relaxed mb-4">
-              Embedded talent partners acting as your internal recruiting arm — cutting hiring costs by 15%–35% with predictable hiring velocity.
+            <h3 class="text-lg font-bold text-[#0F172A] mb-2">Full-Cycle RPO</h3>
+            <p class="text-xs text-slate-600 leading-relaxed mb-4">
+              Embedded talent partners acting as your internal recruiting arm — reducing hiring costs by 15%–35% with consistent velocity.
             </p>
           </div>
-          <a href="#roi-calculator" class="text-xs font-semibold text-emerald-400 hover:underline">
+          <a href="#roi-calculator" class="text-xs font-semibold text-[#2D5BE3] hover:underline">
             Calculate RPO Savings →
           </a>
         </div>
 
         <div class="glass-panel p-6 flex flex-col justify-between">
           <div>
-            <div class="w-11 h-11 rounded-xl bg-[#C4620A]/15 text-amber-400 flex items-center justify-center text-lg mb-4">
+            <div class="w-10 h-10 rounded-lg bg-[#EFF6FF] text-[#2D5BE3] flex items-center justify-center text-base mb-4">
               <i class="fa-solid fa-heart-pulse"></i>
             </div>
-            <h3 class="text-xl font-serif text-white mb-2">Performance &amp; Retention</h3>
-            <p class="text-xs text-slate-300 leading-relaxed mb-4">
+            <h3 class="text-lg font-bold text-[#0F172A] mb-2">Performance &amp; Retention</h3>
+            <p class="text-xs text-slate-600 leading-relaxed mb-4">
               Whole-person performance evaluations, quarterly check-ins, and workload calibration to prevent burnout and protect retention.
             </p>
           </div>
-          <a href="services.html#performance" class="text-xs font-semibold text-amber-400 hover:underline">
+          <a href="services.html#performance" class="text-xs font-semibold text-[#2D5BE3] hover:underline">
             View Advisory Scope →
           </a>
         </div>
 
         <div class="glass-panel p-6 flex flex-col justify-between">
           <div>
-            <div class="w-11 h-11 rounded-xl bg-[#6B3FA0]/15 text-purple-400 flex items-center justify-center text-lg mb-4">
+            <div class="w-10 h-10 rounded-lg bg-[#EFF6FF] text-[#2D5BE3] flex items-center justify-center text-base mb-4">
               <i class="fa-solid fa-graduation-cap"></i>
             </div>
-            <h3 class="text-xl font-serif text-white mb-2">Training &amp; HR Governance</h3>
-            <p class="text-xs text-slate-300 leading-relaxed mb-4">
+            <h3 class="text-lg font-bold text-[#0F172A] mb-2">Training &amp; HR Governance</h3>
+            <p class="text-xs text-slate-600 leading-relaxed mb-4">
               Google Career Certificates Employer Consortium pathways, CBAP® training, EOBI &amp; Social Security compliance, and org design.
             </p>
           </div>
-          <a href="services.html#training" class="text-xs font-semibold text-purple-400 hover:underline">
+          <a href="services.html#training" class="text-xs font-semibold text-[#2D5BE3] hover:underline">
             Explore Academy →
           </a>
         </div>
@@ -440,58 +396,58 @@
     </div>
   </section>
 
-  <!-- ==================== STRUCTURED VETTING & PRECISION MATCHING ==================== -->
-  <section id="sniper-ai" class="py-24 border-b border-white/10 relative overflow-hidden">
+  <!-- ==================== 4-STAGE HIRING RIGOUR & PRECISION MATCHING ==================== -->
+  <section id="sniper-ai" class="py-20 bg-white border-b border-slate-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
         
         <!-- Left: 4-Stage Recruiting Rigour -->
         <div class="lg:col-span-6 space-y-6">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 uppercase tracking-wider">
-            <i class="fa-solid fa-clipboard-check"></i> How We Evaluate Talent
-          </div>
+          <p class="text-xs font-semibold uppercase tracking-widest text-[#2D5BE3]">
+            How We Evaluate Talent
+          </p>
 
-          <h2 class="text-3xl sm:text-5xl font-serif text-white">
-            Human Recruiter Judgment, <span class="italic text-[#507CF8] font-serif">Backed by Precision Screening</span>.
+          <h2 class="text-3xl sm:text-4xl font-bold text-[#0F172A]">
+            Recruiter Judgment, Backed by Structured Screening.
           </h2>
 
-          <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
-            Great hires come from clear scorecards, honest reference work, and consistent interviewing — never from keywords alone. Our recruiters use our proprietary <strong>Sniper AI™</strong> screening assistant internally to shortlist faster and trim wasted screening hours by <strong>15% to 35%</strong>, while every finalist is vetted personally by a senior partner.
+          <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+            Strong placements come from calibrated scorecards, honest reference checks, and disciplined interviewing. Our recruiters use our internal <strong>Sniper AI™</strong> screening assistant to shorten initial shortlist cycles by <strong>15% to 35%</strong>, while every finalist is interviewed and verified personally by a senior partner.
           </p>
 
           <!-- 4-Step Pipeline -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-            <div class="glass-panel p-4">
-              <span class="text-[11px] font-mono font-bold text-[#507CF8] block mb-1">STEP 01 · CALIBRATION</span>
-              <h4 class="text-sm font-bold text-white mb-1">Role Architecture &amp; Scorecard</h4>
-              <p class="text-xs text-slate-400">Competency rubrics locked with your hiring manager before outreach starts.</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
+            <div class="p-4 rounded-xl bg-[#F8FAFC] border border-slate-200">
+              <span class="text-[11px] font-bold text-[#2D5BE3] block mb-1">01 · CALIBRATION</span>
+              <h4 class="text-sm font-bold text-[#0F172A] mb-1">Role Architecture &amp; Scorecard</h4>
+              <p class="text-xs text-slate-600">Competency rubrics locked with your hiring manager before outreach starts.</p>
             </div>
-            <div class="glass-panel p-4">
-              <span class="text-[11px] font-mono font-bold text-emerald-400 block mb-1">STEP 02 · DISCOVERY</span>
-              <h4 class="text-sm font-bold text-white mb-1">Passive Talent Mapping</h4>
-              <p class="text-xs text-slate-400">Targeted headhunting beyond job boards, supported by Sniper AI™ matching.</p>
+            <div class="p-4 rounded-xl bg-[#F8FAFC] border border-slate-200">
+              <span class="text-[11px] font-bold text-[#2D5BE3] block mb-1">02 · DISCOVERY</span>
+              <h4 class="text-sm font-bold text-[#0F172A] mb-1">Passive Talent Mapping</h4>
+              <p class="text-xs text-slate-600">Targeted headhunting beyond job boards, supported by Sniper AI™ matching.</p>
             </div>
-            <div class="glass-panel p-4">
-              <span class="text-[11px] font-mono font-bold text-amber-400 block mb-1">STEP 03 · ASSESSMENT</span>
-              <h4 class="text-sm font-bold text-white mb-1">Structured Dossiers</h4>
-              <p class="text-xs text-slate-400">Anonymised, bias-checked shortlists presenting evidence — not forwarded CVs.</p>
+            <div class="p-4 rounded-xl bg-[#F8FAFC] border border-slate-200">
+              <span class="text-[11px] font-bold text-[#2D5BE3] block mb-1">03 · ASSESSMENT</span>
+              <h4 class="text-sm font-bold text-[#0F172A] mb-1">Structured Dossiers</h4>
+              <p class="text-xs text-slate-600">Anonymised, bias-checked shortlists presenting evidence — not forwarded CVs.</p>
             </div>
-            <div class="glass-panel p-4">
-              <span class="text-[11px] font-mono font-bold text-purple-400 block mb-1">STEP 04 · RETENTION</span>
-              <h4 class="text-sm font-bold text-white mb-1">Offer Closing &amp; 90-Day Guarantee</h4>
-              <p class="text-xs text-slate-400">Compensation alignment, EOBI compliance, and 30/90-day onboarding check-ins.</p>
+            <div class="p-4 rounded-xl bg-[#F8FAFC] border border-slate-200">
+              <span class="text-[11px] font-bold text-[#2D5BE3] block mb-1">04 · RETENTION</span>
+              <h4 class="text-sm font-bold text-[#0F172A] mb-1">Offer Closing &amp; 90-Day Guarantee</h4>
+              <p class="text-xs text-slate-600">Compensation alignment, EOBI compliance, and 30/90-day onboarding check-ins.</p>
             </div>
           </div>
 
           <!-- ATS & Licensing Note -->
-          <div class="p-4 rounded-xl bg-emerald-950/30 border border-emerald-500/30 flex items-center justify-between flex-wrap gap-4">
+          <div class="p-4 rounded-xl bg-[#F8FAFC] border border-slate-200 flex items-center justify-between flex-wrap gap-4">
             <div>
-              <span class="text-[11px] font-semibold uppercase tracking-wider text-emerald-400 block">For Internal HR Teams · Sniper AI™</span>
-              <span class="text-sm font-bold text-white">ATS Screening Assistant from $225 / yr</span>
-              <span class="text-xs text-slate-400 block mt-0.5">Integrates with Greenhouse, Lever &amp; Workday • 7-Day Trial</span>
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 block">For Internal HR Teams · Sniper AI™</span>
+              <span class="text-sm font-bold text-[#0F172A]">ATS Screening Assistant from $225 / yr</span>
+              <span class="text-xs text-slate-600 block mt-0.5">Works with Greenhouse, Lever &amp; Workday • 7-Day Trial</span>
             </div>
-            <button onclick="openModal('consultation-modal')" class="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs transition">
+            <button onclick="openModal('consultation-modal')" class="btn-secondary py-2 px-4 text-xs">
               Request Briefing
             </button>
           </div>
@@ -499,30 +455,27 @@
 
         <!-- Right: Human Leadership & Candidate Partnership Card -->
         <div class="lg:col-span-6">
-          <div class="glass-panel p-6 sm:p-8 border-white/10 space-y-6">
-            <div class="graphic-frame border-white/10">
+          <div class="bg-[#F8FAFC] p-6 rounded-xl border border-slate-200 space-y-5">
+            <div class="bg-white rounded-xl border border-slate-200 overflow-hidden">
               <img src="assets/images/leader.jpg" alt="Senior Enlyst recruiting partner advising leadership" class="h-64 w-full object-cover object-top">
-              <div class="absolute inset-0 bg-gradient-to-t from-[#0A0D14]/85 via-[#0A0D14]/20 to-transparent"></div>
-              <div class="photo-overlay-card absolute bottom-0 inset-x-0 p-5 space-y-1.5">
-                <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-blue-300 uppercase tracking-wider">
-                  <i class="fa-solid fa-handshake-angle"></i> Dedicated Partner Model
-                </span>
-                <p class="text-base font-serif italic text-white leading-snug">
+              <div class="p-4 border-t border-slate-200 bg-white">
+                <span class="text-[11px] font-semibold uppercase tracking-wider text-[#2D5BE3] block mb-1">Dedicated Partner Model</span>
+                <p class="text-sm font-semibold text-[#0F172A] leading-snug">
                   "Systems protect processes so humans can protect humans — at every stage of the hire."
                 </p>
               </div>
             </div>
 
             <!-- Editorial Mandate Preview -->
-            <div class="space-y-3">
-              <div class="flex items-center justify-between border-b border-white/10 pb-3">
-                <h4 class="text-base font-serif text-white">Sample Calibration Benchmark</h4>
-                <span class="text-[11px] font-mono text-emerald-400 font-semibold">Audited Delivery</span>
+            <div class="bg-white p-5 rounded-xl border border-slate-200 space-y-3">
+              <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+                <h4 class="text-sm font-bold text-[#0F172A]">Typical Search Turnaround Benchmark</h4>
+                <span class="text-xs font-semibold text-[#2D5BE3]">Audited Delivery</span>
               </div>
 
               <div>
-                <label for="sniper-sim-job" class="block text-xs font-semibold text-slate-400 mb-1.5">Inspect Typical Search Turnaround by Role:</label>
-                <select id="sniper-sim-job" class="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-lg text-xs text-slate-200 focus:outline-none focus:border-[#2D5BE3]">
+                <label for="sniper-sim-job" class="block text-xs font-medium text-slate-600 mb-1.5">Select Role Category:</label>
+                <select id="sniper-sim-job" class="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs text-[#0F172A] focus:outline-none focus:border-[#2D5BE3]">
                   <option value="ml-lead">Senior Engineering / AI Lead (Calibrated Shortlist)</option>
                   <option value="vp-eng">VP of Engineering / Executive Search</option>
                   <option value="data-analyst">Senior Finance / Data Analyst</option>
@@ -531,17 +484,17 @@
               </div>
 
               <div class="grid grid-cols-3 gap-3 text-center pt-1">
-                <div class="p-3 rounded-lg bg-white/5 border border-white/10">
-                  <span class="text-[10px] text-slate-400 block uppercase">First Shortlist</span>
-                  <span class="text-base font-serif text-[#507CF8] font-semibold">6–10 Days</span>
+                <div class="p-3 rounded-lg bg-[#F8FAFC] border border-slate-200">
+                  <span class="text-[10px] text-slate-500 block uppercase font-semibold">First Shortlist</span>
+                  <span class="text-sm font-bold text-[#0F172A]">6–10 Days</span>
                 </div>
-                <div class="p-3 rounded-lg bg-white/5 border border-white/10">
-                  <span class="text-[10px] text-slate-400 block uppercase">Shortlist Fit</span>
-                  <span class="text-base font-serif text-emerald-400 font-semibold">Rubric-Locked</span>
+                <div class="p-3 rounded-lg bg-[#F8FAFC] border border-slate-200">
+                  <span class="text-[10px] text-slate-500 block uppercase font-semibold">Assessment</span>
+                  <span class="text-sm font-bold text-[#2D5BE3]">Rubric-Locked</span>
                 </div>
-                <div class="p-3 rounded-lg bg-white/5 border border-white/10">
-                  <span class="text-[10px] text-slate-400 block uppercase">Post-Hire Care</span>
-                  <span class="text-base font-serif text-amber-400 font-semibold">90 Days</span>
+                <div class="p-3 rounded-lg bg-[#F8FAFC] border border-slate-200">
+                  <span class="text-[10px] text-slate-500 block uppercase font-semibold">Guarantee</span>
+                  <span class="text-sm font-bold text-[#0F172A]">90 Days</span>
                 </div>
               </div>
             </div>
@@ -554,35 +507,35 @@
   </section>
 
   <!-- ==================== INTERACTIVE HIRING ROI CALCULATOR ==================== -->
-  <section id="roi-calculator" class="py-24 bg-[#07090F] border-b border-white/10 relative overflow-hidden">
+  <section id="roi-calculator" class="py-20 bg-[#F8FAFC] border-b border-slate-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       
-      <div class="text-center max-w-3xl mx-auto mb-14">
-        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 mb-4 uppercase tracking-wider">
-          <i class="fa-solid fa-calculator"></i> Hiring Cost &amp; Velocity Estimator
-        </span>
-        <h2 class="text-3xl sm:text-5xl font-serif text-white mb-4">
-          Estimate Your <span class="italic text-emerald-400">RPO Cost Savings</span>
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <p class="text-xs font-semibold uppercase tracking-widest text-[#2D5BE3] mb-2">
+          Hiring Cost &amp; Velocity Estimator
+        </p>
+        <h2 class="text-3xl sm:text-4xl font-bold text-[#0F172A] mb-3">
+          Estimate Your RPO Cost Savings
         </h2>
-        <p class="text-slate-300 text-base">
+        <p class="text-slate-600 text-sm sm:text-base">
           Compare traditional agency markups and prolonged vacancy costs against structured Enlyst RPO delivery.
         </p>
       </div>
 
       <!-- Calculator Card -->
-      <div class="glass-panel p-8 sm:p-12 max-w-5xl mx-auto border-white/10">
+      <div class="bg-white p-8 sm:p-10 max-w-5xl mx-auto rounded-xl border border-slate-200 shadow-sm">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           
           <!-- Sliders Left Column (7 cols) -->
-          <div class="lg:col-span-7 space-y-8">
+          <div class="lg:col-span-7 space-y-7">
             
             <div>
               <div class="flex justify-between items-center mb-2">
-                <label for="calc-hires-slider" class="text-sm font-bold text-slate-200">Open Critical Positions</label>
-                <span id="calc-hires-val" class="text-sm font-bold text-[#507CF8] px-3 py-1 bg-slate-900 rounded-md border border-white/10 font-mono">3 Hires</span>
+                <label for="calc-hires-slider" class="text-sm font-semibold text-[#0F172A]">Open Critical Positions</label>
+                <span id="calc-hires-val" class="text-xs font-bold text-[#2D5BE3] px-3 py-1 bg-[#EFF6FF] rounded-md border border-[#BFDBFE]">3 Hires</span>
               </div>
               <input id="calc-hires-slider" type="range" min="1" max="15" value="3" step="1">
-              <div class="flex justify-between text-[11px] text-slate-500 mt-1 font-mono">
+              <div class="flex justify-between text-[11px] text-slate-500 mt-1">
                 <span>1 Role</span>
                 <span>8 Roles</span>
                 <span>15+ Roles</span>
@@ -591,11 +544,11 @@
 
             <div>
               <div class="flex justify-between items-center mb-2">
-                <label for="calc-salary-slider" class="text-sm font-bold text-slate-200">Target Role Compensation</label>
-                <span id="calc-salary-val" class="text-sm font-bold text-emerald-400 px-3 py-1 bg-slate-900 rounded-md border border-white/10 font-mono">$220k</span>
+                <label for="calc-salary-slider" class="text-sm font-semibold text-[#0F172A]">Target Role Compensation</label>
+                <span id="calc-salary-val" class="text-xs font-bold text-[#0F172A] px-3 py-1 bg-slate-100 rounded-md border border-slate-200">$220k</span>
               </div>
               <input id="calc-salary-slider" type="range" min="120000" max="380000" value="220000" step="10000">
-              <div class="flex justify-between text-[11px] text-slate-500 mt-1 font-mono">
+              <div class="flex justify-between text-[11px] text-slate-500 mt-1">
                 <span>$120,000</span>
                 <span>$250,000</span>
                 <span>$380,000+</span>
@@ -604,52 +557,42 @@
 
             <div>
               <div class="flex justify-between items-center mb-2">
-                <label for="calc-days-slider" class="text-sm font-bold text-slate-200">Current In-House Hiring Cycle</label>
-                <span id="calc-days-val" class="text-sm font-bold text-purple-400 px-3 py-1 bg-slate-900 rounded-md border border-white/10 font-mono">60 Days</span>
+                <label for="calc-days-slider" class="text-sm font-semibold text-[#0F172A]">Current In-House Hiring Cycle</label>
+                <span id="calc-days-val" class="text-xs font-bold text-[#0F172A] px-3 py-1 bg-slate-100 rounded-md border border-slate-200">60 Days</span>
               </div>
               <input id="calc-days-slider" type="range" min="30" max="120" value="60" step="5">
-              <div class="flex justify-between text-[11px] text-slate-500 mt-1 font-mono">
+              <div class="flex justify-between text-[11px] text-slate-500 mt-1">
                 <span>30 Days (Fast)</span>
                 <span>60 Days (Avg)</span>
                 <span>120 Days (Extended)</span>
               </div>
             </div>
 
-            <p class="text-xs text-slate-400 italic">
-              *Model estimates vacancy productivity recovery and 15%–35% direct cost-per-hire reduction through Enlyst RPO.
+            <p class="text-xs text-slate-500">
+              *Estimates vacancy productivity recovery and 15%–35% direct cost-per-hire reduction through Enlyst RPO.
             </p>
           </div>
 
           <!-- Results Card Right Column (5 cols) -->
-          <div class="lg:col-span-5 bg-gradient-to-br from-slate-900 to-blue-950/70 p-6 sm:p-8 rounded-2xl border border-white/10 text-center shadow-lg">
-            <span class="text-xs font-semibold uppercase tracking-wider text-blue-400 block mb-1">Projected Annual Value</span>
+          <div class="lg:col-span-5 bg-[#F8FAFC] p-6 sm:p-8 rounded-xl border border-slate-200 text-center">
+            <span class="text-xs font-semibold uppercase tracking-wider text-[#2D5BE3] block mb-1">Projected Annual Value</span>
             
-            <div id="calc-output-savings" class="text-4xl sm:text-5xl font-serif text-emerald-400 my-3">
+            <div id="calc-output-savings" class="text-4xl font-bold text-[#0F172A] my-3">
               $112,500
             </div>
 
-            <!-- Cost Comparison Bar Graphic -->
-            <div class="svg-graphic-box mb-4 text-left">
-              <svg viewBox="0 0 260 52" class="w-full h-12" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <text x="2" y="12" class="svg-adaptive-subtext" fill="#94A3B8" font-family="DM Mono, monospace" font-size="8.5">TRADITIONAL AGENCY FEE</text>
-                <rect x="2" y="16" width="246" height="7" rx="3.5" fill="#64748B" fill-opacity="0.45"/>
-                <text x="2" y="36" fill="#1A7A4A" font-family="DM Mono, monospace" font-size="8.5" font-weight="700">ENLYST RPO (-25% AVG COST)</text>
-                <rect x="2" y="40" width="168" height="7" rx="3.5" fill="#1A7A4A"/>
-              </svg>
-            </div>
-            
-            <p class="text-xs text-slate-300 mb-6">
-              Combined savings across agency fees, vacancy downtime, and interviewing hours.
+            <p class="text-xs text-slate-600 mb-6">
+              Combined savings across agency fees, vacancy downtime, and manager interviewing hours.
             </p>
 
-            <div class="grid grid-cols-2 gap-3 mb-6 pt-4 border-t border-white/10 text-left font-mono">
-              <div class="bg-white/5 p-3 rounded-lg">
-                <span class="text-[11px] text-slate-400 block">Time to Fill Saved</span>
-                <span id="calc-output-days" class="text-lg font-bold text-slate-100">46 Days</span>
+            <div class="grid grid-cols-2 gap-3 mb-6 pt-4 border-t border-slate-200 text-left">
+              <div class="bg-white p-3 rounded-lg border border-slate-200">
+                <span class="text-[11px] text-slate-500 block">Time to Fill Saved</span>
+                <span id="calc-output-days" class="text-base font-bold text-[#0F172A]">46 Days</span>
               </div>
-              <div class="bg-white/5 p-3 rounded-lg">
-                <span class="text-[11px] text-slate-400 block">Manager Hrs Saved</span>
-                <span id="calc-output-hours" class="text-lg font-bold text-slate-100">84 hrs</span>
+              <div class="bg-white p-3 rounded-lg border border-slate-200">
+                <span class="text-[11px] text-slate-500 block">Manager Hrs Saved</span>
+                <span id="calc-output-hours" class="text-base font-bold text-[#0F172A]">84 hrs</span>
               </div>
             </div>
 
@@ -665,19 +608,19 @@
   </section>
 
   <!-- ==================== INTEGRATED OPERATING ECOSYSTEM ==================== -->
-  <section id="divisions" class="py-24 border-b border-white/10 relative overflow-hidden">
+  <section id="divisions" class="py-20 bg-white border-b border-slate-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       
-      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
         <div class="max-w-2xl">
-          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-[#2D5BE3]/10 text-blue-400 border border-[#2D5BE3]/20 mb-4 uppercase tracking-wider">
-            <i class="fa-solid fa-layer-group"></i> Beyond Recruitment
-          </span>
-          <h2 class="text-3xl sm:text-5xl font-serif text-white mb-3">
-            The Enlyst <span class="italic text-[#507CF8]">Advisory Ecosystem</span>
+          <p class="text-xs font-semibold uppercase tracking-widest text-[#2D5BE3] mb-2">
+            Beyond Recruitment
+          </p>
+          <h2 class="text-3xl sm:text-4xl font-bold text-[#0F172A] mb-2">
+            The Enlyst Advisory Ecosystem
           </h2>
-          <p class="text-slate-300 text-base">
-            Hiring is our core discipline. When growing businesses also need aligned payroll, employer branding, or HR systems support, our sister practices work under one unified standard.
+          <p class="text-slate-600 text-sm sm:text-base">
+            Hiring is our core discipline. When growing businesses also need aligned payroll, employer branding, or HR workflow systems, our sister practices operate under one standard.
           </p>
         </div>
         <a href="about.html" class="btn-secondary text-xs self-start lg:self-auto">
@@ -685,103 +628,71 @@
         </a>
       </div>
 
-      <!-- 4 Pillars Grid -->
+      <!-- 4 Pillars Grid (Restrained Corporate Monochrome + Enlyst Blue) -->
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
         
-        <!-- Pillar 1: enlyst (People Powered) -->
-        <div id="div-talent" class="division-card border-[#2D5BE3]/40 flex flex-col justify-between">
+        <div id="div-talent" class="division-card p-6 flex flex-col justify-between border-[#2D5BE3]">
           <div>
             <div class="flex items-center justify-between mb-3">
-              <span class="inline-flex items-center gap-1.5 text-xs font-mono font-bold text-[#507CF8]">
-                <span class="div-dot bg-[#2D5BE3]"></span>
-                01 · HR &amp; TALENT
-              </span>
-              <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-blue-500/10 text-blue-400 border border-blue-500/20">Primary</span>
+              <span class="text-xs font-semibold text-[#2D5BE3]">01 · HR &amp; TALENT</span>
+              <span class="text-[10px] font-semibold px-2 py-0.5 rounded bg-[#EFF6FF] text-[#2D5BE3] border border-[#BFDBFE]">Primary</span>
             </div>
-            
-            <h3 class="text-2xl font-serif text-white mb-2">enlyst</h3>
-            <p class="text-xs text-slate-300 mb-4 leading-relaxed">
-              Executive search, RPO, competency-based screening, and people performance frameworks that build durable teams.
+            <h3 class="text-xl font-bold text-[#0F172A] mb-2">enlyst</h3>
+            <p class="text-xs text-slate-600 mb-4 leading-relaxed">
+              Executive search, RPO, competency-based screening, and people performance frameworks.
             </p>
           </div>
-
-          <div class="pt-4 border-t border-white/10 flex items-center justify-between">
-            <span class="text-[11px] font-mono text-slate-400">enlystnow.com</span>
-            <a href="services.html" class="text-xs text-[#507CF8] font-semibold hover:underline">
-              Explore →
-            </a>
+          <div class="pt-4 border-t border-slate-200 flex items-center justify-between">
+            <span class="text-[11px] text-slate-500">enlystnow.com</span>
+            <a href="services.html" class="text-xs text-[#2D5BE3] font-semibold hover:underline">Explore →</a>
           </div>
         </div>
 
-        <!-- Pillar 2: enlysum (Finance Simplified) -->
-        <div id="div-finance" class="division-card border-[#1A7A4A]/40 flex flex-col justify-between">
+        <div id="div-finance" class="division-card p-6 flex flex-col justify-between">
           <div>
-            <div class="flex items-center justify-between mb-3">
-              <span class="inline-flex items-center gap-1.5 text-xs font-mono font-bold text-emerald-400">
-                <span class="div-dot bg-[#1A7A4A]"></span>
-                02 · FINANCE &amp; PAYROLL
-              </span>
+            <div class="mb-3">
+              <span class="text-xs font-semibold text-slate-500">02 · FINANCE &amp; PAYROLL</span>
             </div>
-            
-            <h3 class="text-2xl font-serif text-white mb-2">enlysum</h3>
-            <p class="text-xs text-slate-300 mb-4 leading-relaxed">
-              Bookkeeping, automated payroll, EOBI governance, and tax compliance so leadership hires land inside well-run operations.
+            <h3 class="text-xl font-bold text-[#0F172A] mb-2">enlysum</h3>
+            <p class="text-xs text-slate-600 mb-4 leading-relaxed">
+              Bookkeeping, automated payroll, EOBI governance, and tax compliance for growing teams.
             </p>
           </div>
-
-          <div class="pt-4 border-t border-white/10 flex items-center justify-between">
-            <span class="text-[11px] font-mono text-slate-400">enlysum.com</span>
-            <a href="services.html#practices" class="text-xs text-emerald-400 font-semibold hover:underline">
-              Learn More →
-            </a>
+          <div class="pt-4 border-t border-slate-200 flex items-center justify-between">
+            <span class="text-[11px] text-slate-500">enlysum.com</span>
+            <a href="services.html#practices" class="text-xs text-[#2D5BE3] font-semibold hover:underline">Learn More →</a>
           </div>
         </div>
 
-        <!-- Pillar 3: enlybiz (Employer Brand & Growth) -->
-        <div id="div-marketing" class="division-card border-[#C4620A]/40 flex flex-col justify-between">
+        <div id="div-marketing" class="division-card p-6 flex flex-col justify-between">
           <div>
-            <div class="flex items-center justify-between mb-3">
-              <span class="inline-flex items-center gap-1.5 text-xs font-mono font-bold text-amber-400">
-                <span class="div-dot bg-[#C4620A]"></span>
-                03 · GROWTH &amp; BRAND
-              </span>
+            <div class="mb-3">
+              <span class="text-xs font-semibold text-slate-500">03 · GROWTH &amp; BRAND</span>
             </div>
-            
-            <h3 class="text-2xl font-serif text-white mb-2">enlybiz</h3>
-            <p class="text-xs text-slate-300 mb-4 leading-relaxed">
-              Employer positioning, B2B growth strategy, and market communications that help companies attract both customers and senior talent.
+            <h3 class="text-xl font-bold text-[#0F172A] mb-2">enlybiz</h3>
+            <p class="text-xs text-slate-600 mb-4 leading-relaxed">
+              Employer positioning and market communications helping companies attract top talent.
             </p>
           </div>
-
-          <div class="pt-4 border-t border-white/10 flex items-center justify-between">
-            <span class="text-[11px] font-mono text-slate-400">enlybiz.com</span>
-            <a href="services.html#practices" class="text-xs text-amber-400 font-semibold hover:underline">
-              Learn More →
-            </a>
+          <div class="pt-4 border-t border-slate-200 flex items-center justify-between">
+            <span class="text-[11px] text-slate-500">enlybiz.com</span>
+            <a href="services.html#practices" class="text-xs text-[#2D5BE3] font-semibold hover:underline">Learn More →</a>
           </div>
         </div>
 
-        <!-- Pillar 4: enlysoft (HR Systems & Automation) -->
-        <div id="div-tech" class="division-card border-[#6B3FA0]/40 flex flex-col justify-between">
+        <div id="div-tech" class="division-card p-6 flex flex-col justify-between">
           <div>
-            <div class="flex items-center justify-between mb-3">
-              <span class="inline-flex items-center gap-1.5 text-xs font-mono font-bold text-purple-400">
-                <span class="div-dot bg-[#6B3FA0]"></span>
-                04 · WORKFLOW SYSTEMS
-              </span>
+            <div class="mb-3">
+              <span class="text-xs font-semibold text-slate-500">04 · WORKFLOW SYSTEMS</span>
             </div>
-            
-            <h3 class="text-2xl font-serif text-white mb-2">enlysoft</h3>
-            <p class="text-xs text-slate-300 mb-4 leading-relaxed">
-              HR workflow automation, cloud onboarding infrastructure, and operational tooling supporting modern people teams.
+            <h3 class="text-xl font-bold text-[#0F172A] mb-2">enlysoft</h3>
+            <p class="text-xs text-slate-600 mb-4 leading-relaxed">
+              HR workflow automation and onboarding infrastructure supporting people operations.
             </p>
           </div>
-
-          <div class="pt-4 border-t border-white/10 flex items-center justify-between">
-            <span class="text-[11px] font-mono text-slate-400">enlysoft.net</span>
-            <a href="services.html#practices" class="text-xs text-purple-400 font-semibold hover:underline">
-              Learn More →
-            </a>
+          <div class="pt-4 border-t border-slate-200 flex items-center justify-between">
+            <span class="text-[11px] text-slate-500">enlysoft.net</span>
+            <a href="services.html#practices" class="text-xs text-[#2D5BE3] font-semibold hover:underline">Learn More →</a>
           </div>
         </div>
 
@@ -791,44 +702,41 @@
   </section>
 
   <!-- ==================== FINAL CALL TO ACTION ==================== -->
-  <section class="py-24 relative overflow-hidden">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
-      
-      <div class="glass-panel p-8 sm:p-14 border-white/10 relative">
-        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-[#2D5BE3]/10 text-blue-400 border border-[#2D5BE3]/20 mb-4 uppercase tracking-wider">
-          <i class="fa-solid fa-comments"></i> Start a Conversation
-        </span>
+  <section class="py-20 bg-white">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <div class="bg-[#F8FAFC] p-8 sm:p-14 rounded-xl border border-slate-200">
+        <p class="text-xs font-semibold uppercase tracking-widest text-[#2D5BE3] mb-3">
+          Start a Conversation
+        </p>
         
-        <h2 class="text-3xl sm:text-5xl font-serif text-white mb-4">
-          Looking to build a stronger team — <br>
-          <span class="text-[#507CF8] italic font-serif">or take your next career step?</span>
+        <h2 class="text-3xl sm:text-4xl font-bold text-[#0F172A] mb-4">
+          Looking to build a stronger team — or take your next career step?
         </h2>
         
-        <p class="text-slate-300 text-base max-w-2xl mx-auto mb-8">
+        <p class="text-slate-600 text-base max-w-2xl mx-auto mb-8">
           Speak directly with a senior Enlyst talent partner. Every hiring briefing and candidate conversation is confidential and handled personally.
         </p>
 
         <div class="flex flex-wrap items-center justify-center gap-4">
-          <button onclick="openModal('consultation-modal')" class="btn-primary px-8 py-3.5 text-sm">
+          <button onclick="openModal('consultation-modal')" class="btn-primary px-7 py-3.5 text-sm">
             <i class="fa-solid fa-handshake mr-1"></i> Book a Hiring Briefing
           </button>
-          <button onclick="openApplyModal('')" class="btn-secondary px-8 py-3.5 text-sm">
-            <i class="fa-solid fa-file-arrow-up mr-1"></i> Submit Resume / Profile
+          <button onclick="openApplyModal('')" class="btn-secondary px-7 py-3.5 text-sm">
+            <i class="fa-solid fa-file-arrow-up mr-1 text-[#2D5BE3]"></i> Submit Resume / Profile
           </button>
         </div>
 
-        <div class="mt-8 pt-6 border-t border-white/10 flex flex-wrap items-center justify-center gap-6 text-xs text-slate-400">
-          <span><i class="fa-solid fa-check text-[#507CF8] mr-1"></i> Strictly Confidential</span>
-          <span><i class="fa-solid fa-check text-emerald-400 mr-1"></i> 90-Day Placement Guarantee</span>
-          <span><i class="fa-solid fa-check text-amber-400 mr-1"></i> Equal Opportunity Employer</span>
+        <div class="mt-8 pt-6 border-t border-slate-200 flex flex-wrap items-center justify-center gap-6 text-xs font-medium text-slate-600">
+          <span><i class="fa-solid fa-check text-[#2D5BE3] mr-1"></i> Strictly Confidential</span>
+          <span><i class="fa-solid fa-check text-[#2D5BE3] mr-1"></i> 90-Day Placement Guarantee</span>
+          <span><i class="fa-solid fa-check text-[#2D5BE3] mr-1"></i> Equal Opportunity Employer</span>
         </div>
       </div>
-
     </div>
   </section>
 
   <!-- ==================== FOOTER ==================== -->
-  <footer class="border-t border-white/10 bg-[#07090F] text-slate-400 text-sm py-16">
+  <footer class="border-t border-slate-200 bg-[#F8FAFC] text-slate-600 text-sm py-16">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       
       <div class="grid grid-cols-1 md:grid-cols-5 gap-10 mb-12">
@@ -836,11 +744,11 @@
         <!-- Brand Info (2 cols) -->
         <div class="md:col-span-2 space-y-4">
           <img id="footer-brand-logo" src="assets/images/logo/enlyst-primary-light.svg" alt="enlyst" class="h-8">
-          <p class="text-xs text-slate-400 max-w-sm leading-relaxed">
+          <p class="text-xs text-slate-600 max-w-sm leading-relaxed">
             Executive search, Recruitment Process Outsourcing (RPO), and people advisory for growing organisations. Systems protect processes so humans can protect humans.
           </p>
           <div class="pt-1">
-            <a href="brand.html" class="text-xs font-mono text-[#507CF8] hover:underline flex items-center gap-1">
+            <a href="brand.html" class="text-xs font-semibold text-[#2D5BE3] hover:underline inline-flex items-center gap-1">
               <span>View Official Brand Guidelines &amp; Logo Assets</span>
               <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
             </a>
@@ -849,44 +757,44 @@
 
         <!-- Navigation & Pages -->
         <div>
-          <h4 class="text-xs font-mono font-bold uppercase tracking-wider text-slate-200 mb-4">Navigation</h4>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-[#0F172A] mb-4">Navigation</h4>
           <ul class="space-y-2 text-xs">
-            <li><a href="about.html" class="hover:text-[#507CF8] transition">About Us &amp; Creed</a></li>
-            <li><a href="services.html" class="hover:text-[#507CF8] transition">Services &amp; Engagements</a></li>
-            <li><a href="foundation.html" class="hover:text-[#507CF8] transition">Himat-Hikmat Foundation</a></li>
-            <li><a href="blog.html" class="hover:text-[#507CF8] transition">Blog &amp; Research</a></li>
-            <li><a href="contact.html" class="hover:text-[#507CF8] transition">Contact &amp; Office</a></li>
+            <li><a href="about.html" class="hover:text-[#2D5BE3] transition">About Us &amp; Creed</a></li>
+            <li><a href="services.html" class="hover:text-[#2D5BE3] transition">Services &amp; Engagements</a></li>
+            <li><a href="foundation.html" class="hover:text-[#2D5BE3] transition">Himat-Hikmat Foundation</a></li>
+            <li><a href="blog.html" class="hover:text-[#2D5BE3] transition">Blog &amp; Research</a></li>
+            <li><a href="contact.html" class="hover:text-[#2D5BE3] transition">Contact &amp; Office</a></li>
           </ul>
         </div>
 
         <!-- Practice Ecosystem -->
         <div>
-          <h4 class="text-xs font-mono font-bold uppercase tracking-wider text-slate-200 mb-4">Practice Ecosystem</h4>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-[#0F172A] mb-4">Practice Ecosystem</h4>
           <ul class="space-y-2 text-xs">
-            <li><a href="services.html" class="hover:text-blue-400 transition font-mono">enlyst <span class="text-slate-500 font-sans">(HR &amp; Talent)</span></a></li>
-            <li><a href="services.html#practices" class="hover:text-emerald-400 transition font-mono">enlysum <span class="text-slate-500 font-sans">(Finance)</span></a></li>
-            <li><a href="services.html#practices" class="hover:text-amber-400 transition font-mono">enlybiz <span class="text-slate-500 font-sans">(Growth)</span></a></li>
-            <li><a href="services.html#practices" class="hover:text-purple-400 transition font-mono">enlysoft <span class="text-slate-500 font-sans">(Systems)</span></a></li>
+            <li><a href="services.html" class="hover:text-[#2D5BE3] transition font-medium">enlyst <span class="text-slate-500">(HR &amp; Talent)</span></a></li>
+            <li><a href="services.html#practices" class="hover:text-[#2D5BE3] transition font-medium">enlysum <span class="text-slate-500">(Finance)</span></a></li>
+            <li><a href="services.html#practices" class="hover:text-[#2D5BE3] transition font-medium">enlybiz <span class="text-slate-500">(Growth)</span></a></li>
+            <li><a href="services.html#practices" class="hover:text-[#2D5BE3] transition font-medium">enlysoft <span class="text-slate-500">(Systems)</span></a></li>
           </ul>
         </div>
 
         <!-- Corporate Entity & Contact -->
         <div>
-          <h4 class="text-xs font-mono font-bold uppercase tracking-wider text-slate-200 mb-4">Office &amp; Direct</h4>
-          <p class="text-xs text-slate-300 leading-relaxed mb-2 font-medium">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-[#0F172A] mb-4">Office &amp; Direct</h4>
+          <p class="text-xs text-[#0F172A] leading-relaxed mb-2 font-semibold">
             Enlyst Smart Recruiting Pvt Ltd
           </p>
-          <p class="text-xs text-slate-400 leading-relaxed mb-3">
+          <p class="text-xs text-slate-600 leading-relaxed mb-3">
             Suite # 202, 2nd Floor, South Tower, Stock Exchange Plaza, Lahore 54000
           </p>
-          <div class="space-y-1.5 text-xs font-mono">
+          <div class="space-y-1.5 text-xs">
             <div>
-              <a href="https://wa.me/923000340036" target="_blank" class="text-emerald-400 hover:underline flex items-center gap-1.5">
-                <i class="fa-brands fa-whatsapp text-sm"></i> 03000 340 036
+              <a href="https://wa.me/923000340036" target="_blank" class="text-[#0F172A] hover:text-[#2D5BE3] flex items-center gap-1.5 font-medium">
+                <i class="fa-brands fa-whatsapp text-sm text-[#2D5BE3]"></i> 03000 340 036
               </a>
             </div>
             <div>
-              <a href="mailto:recruiter@enlystnow.com" class="text-[#507CF8] hover:underline flex items-center gap-1.5">
+              <a href="mailto:recruiter@enlystnow.com" class="text-[#2D5BE3] hover:underline flex items-center gap-1.5 font-medium">
                 <i class="fa-regular fa-envelope text-xs"></i> recruiter@enlystnow.com
               </a>
             </div>
@@ -895,14 +803,14 @@
 
       </div>
 
-      <div class="pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono">
+      <div class="pt-8 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
         <div>
           &copy; 2026 Enlyst Smart Recruiting Pvt Ltd. All rights reserved.
         </div>
         <div class="flex items-center gap-6 text-slate-500">
           <span>Non-Disclosure Protected</span>
           <span>Equal Opportunity Employer</span>
-          <a href="brand.html" class="hover:text-slate-300">Brand System</a>
+          <a href="brand.html" class="hover:text-[#2D5BE3]">Brand System</a>
         </div>
       </div>
 
@@ -914,37 +822,37 @@
     <div class="modal-box p-6 sm:p-8">
       <div class="flex items-start justify-between gap-4 mb-4">
         <div>
-          <span class="text-xs font-mono font-bold uppercase text-[#507CF8] tracking-wider">Active Mandate Brief</span>
-          <h3 id="modal-job-title" class="text-2xl font-serif text-slate-100 mt-0.5">Role Title</h3>
-          <p class="text-xs text-slate-400 mt-1">
+          <span class="text-xs font-semibold uppercase text-[#2D5BE3] tracking-wider">Active Mandate Brief</span>
+          <h3 id="modal-job-title" class="text-2xl font-bold text-[#0F172A] mt-0.5">Role Title</h3>
+          <p class="text-xs text-slate-600 mt-1">
             <span id="modal-job-company" class="font-semibold">Company</span> • <span id="modal-job-location">Location</span>
           </p>
         </div>
-        <button onclick="closeModal('job-detail-modal')" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center text-slate-300">
+        <button onclick="closeModal('job-detail-modal')" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600">
           <i class="fa-solid fa-xmark"></i>
         </button>
       </div>
 
       <div class="space-y-4">
-        <div class="p-3.5 rounded-xl bg-white/5 border border-white/10">
-          <span class="text-[11px] font-semibold uppercase text-slate-400 block">Compensation &amp; Equity</span>
-          <span id="modal-job-salary" class="text-sm font-bold text-emerald-400"></span>
+        <div class="p-3.5 rounded-xl bg-[#F8FAFC] border border-slate-200">
+          <span class="text-[11px] font-semibold uppercase text-slate-500 block">Compensation &amp; Equity</span>
+          <span id="modal-job-salary" class="text-sm font-bold text-[#0F172A]"></span>
         </div>
 
-        <p id="modal-job-desc" class="text-sm text-slate-300 leading-relaxed"></p>
+        <p id="modal-job-desc" class="text-sm text-slate-700 leading-relaxed"></p>
 
         <div>
-          <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Key Responsibilities</h4>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Key Responsibilities</h4>
           <ul id="modal-job-responsibilities" class="space-y-1"></ul>
         </div>
 
         <div>
-          <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Benefits &amp; Support</h4>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Benefits &amp; Support</h4>
           <div id="modal-job-perks" class="flex flex-wrap gap-2"></div>
         </div>
 
-        <div class="pt-4 border-t border-white/10 flex items-center justify-end gap-3">
-          <button type="button" onclick="closeModal('job-detail-modal')" class="px-4 py-2 text-xs font-semibold text-slate-400 hover:text-white">
+        <div class="pt-4 border-t border-slate-200 flex items-center justify-end gap-3">
+          <button type="button" onclick="closeModal('job-detail-modal')" class="px-4 py-2 text-xs font-semibold text-slate-600 hover:text-[#0F172A]">
             Close
           </button>
           <button id="modal-job-apply-btn" class="btn-primary py-2.5 px-6 text-xs">
@@ -960,11 +868,11 @@
     <div class="modal-box p-6 sm:p-8">
       <div class="flex items-start justify-between gap-4 mb-4">
         <div>
-          <span class="text-xs font-mono font-bold uppercase text-[#507CF8] tracking-wider">Confidential Dossier Request</span>
-          <h3 id="intro-modal-candidate-name" class="text-2xl font-serif text-slate-100 mt-0.5">Candidate Dossier</h3>
-          <p class="text-xs text-slate-400 mt-1">Core Competencies: <span id="intro-modal-skills" class="font-medium text-slate-300"></span></p>
+          <span class="text-xs font-semibold uppercase text-[#2D5BE3] tracking-wider">Confidential Dossier Request</span>
+          <h3 id="intro-modal-candidate-name" class="text-2xl font-bold text-[#0F172A] mt-0.5">Candidate Dossier</h3>
+          <p class="text-xs text-slate-600 mt-1">Core Competencies: <span id="intro-modal-skills" class="font-medium text-[#0F172A]"></span></p>
         </div>
-        <button onclick="closeModal('intro-modal')" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center text-slate-300">
+        <button onclick="closeModal('intro-modal')" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600">
           <i class="fa-solid fa-xmark"></i>
         </button>
       </div>
@@ -972,20 +880,20 @@
       <form id="intro-request-form" class="space-y-4">
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label class="block text-xs font-semibold text-slate-300 mb-1">Hiring Leader Name *</label>
-            <input type="text" required placeholder="Your full name" class="w-full px-3.5 py-2.5 bg-slate-900 border border-white/10 rounded-lg text-sm text-slate-100 focus:outline-none focus:border-[#2D5BE3]">
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Hiring Leader Name *</label>
+            <input type="text" required placeholder="Your full name" class="w-full px-3.5 py-2.5 rounded-lg text-sm">
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-300 mb-1">Work Email *</label>
-            <input type="email" required placeholder="you@company.com" class="w-full px-3.5 py-2.5 bg-slate-900 border border-white/10 rounded-lg text-sm text-slate-100 focus:outline-none focus:border-[#2D5BE3]">
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Work Email *</label>
+            <input type="email" required placeholder="you@company.com" class="w-full px-3.5 py-2.5 rounded-lg text-sm">
           </div>
         </div>
         <div>
-          <label class="block text-xs font-semibold text-slate-300 mb-1">Company &amp; Role Context</label>
-          <input type="text" required placeholder="Company name and target team" class="w-full px-3.5 py-2.5 bg-slate-900 border border-white/10 rounded-lg text-sm text-slate-100 focus:outline-none focus:border-[#2D5BE3]">
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Company &amp; Role Context</label>
+          <input type="text" required placeholder="Company name and target team" class="w-full px-3.5 py-2.5 rounded-lg text-sm">
         </div>
         <div class="pt-3 flex items-center justify-end gap-3">
-          <button type="button" onclick="closeModal('intro-modal')" class="px-4 py-2 text-xs font-semibold text-slate-400 hover:text-white">
+          <button type="button" onclick="closeModal('intro-modal')" class="px-4 py-2 text-xs font-semibold text-slate-600 hover:text-[#0F172A]">
             Cancel
           </button>
           <button type="submit" class="btn-primary py-2.5 px-6 text-xs">
@@ -1001,11 +909,11 @@
     <div class="modal-box p-6 sm:p-8">
       <div class="flex items-start justify-between gap-4 mb-4">
         <div>
-          <span class="text-xs font-mono font-bold uppercase text-[#507CF8] tracking-wider">Confidential Application</span>
-          <h3 class="text-2xl font-serif text-slate-100 mt-0.5">Submit Your Candidate Profile</h3>
-          <p id="apply-modal-target-job" class="text-xs text-slate-400 mt-0.5">General Executive &amp; Specialist Pipeline</p>
+          <span class="text-xs font-semibold uppercase text-[#2D5BE3] tracking-wider">Confidential Application</span>
+          <h3 class="text-2xl font-bold text-[#0F172A] mt-0.5">Submit Your Candidate Profile</h3>
+          <p id="apply-modal-target-job" class="text-xs text-slate-600 mt-0.5">General Executive &amp; Specialist Pipeline</p>
         </div>
-        <button onclick="closeModal('apply-modal')" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center text-slate-300">
+        <button onclick="closeModal('apply-modal')" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600">
           <i class="fa-solid fa-xmark"></i>
         </button>
       </div>
@@ -1013,29 +921,29 @@
       <form id="job-apply-form" class="space-y-4">
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label class="block text-xs font-semibold text-slate-300 mb-1">Full Name *</label>
-            <input type="text" required placeholder="Your full name" class="w-full px-3.5 py-2.5 bg-slate-900 border border-white/10 rounded-lg text-sm text-slate-100 focus:outline-none focus:border-[#2D5BE3]">
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Full Name *</label>
+            <input type="text" required placeholder="Your full name" class="w-full px-3.5 py-2.5 rounded-lg text-sm">
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-300 mb-1">Email Address *</label>
-            <input type="email" required placeholder="you@domain.com" class="w-full px-3.5 py-2.5 bg-slate-900 border border-white/10 rounded-lg text-sm text-slate-100 focus:outline-none focus:border-[#2D5BE3]">
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Email Address *</label>
+            <input type="email" required placeholder="you@domain.com" class="w-full px-3.5 py-2.5 rounded-lg text-sm">
           </div>
         </div>
 
         <div>
-          <label class="block text-xs font-semibold text-slate-300 mb-1">Attach Resume / CV (PDF, DOCX)</label>
-          <div id="resume-dropzone" class="border-2 border-dashed border-white/20 hover:border-[#2D5BE3] bg-slate-900/60 rounded-xl p-6 text-center cursor-pointer transition">
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Attach Resume / CV (PDF, DOCX)</label>
+          <div id="resume-dropzone" class="border-2 border-dashed border-slate-300 hover:border-[#2D5BE3] bg-[#F8FAFC] rounded-xl p-6 text-center cursor-pointer transition">
             <input type="file" id="resume-file-input" class="hidden" accept=".pdf,.doc,.docx">
             <div id="resume-dropzone-text">
-              <i class="fa-solid fa-cloud-arrow-up text-[#507CF8] text-3xl mb-2"></i>
-              <p class="text-sm font-semibold text-slate-200">Click or drop your CV here for recruiter review</p>
+              <i class="fa-solid fa-cloud-arrow-up text-[#2D5BE3] text-3xl mb-2"></i>
+              <p class="text-sm font-semibold text-[#0F172A]">Click or drop your CV here for recruiter review</p>
               <span class="text-xs text-slate-500">Handled under strict bilateral confidentiality</span>
             </div>
           </div>
         </div>
 
         <div class="pt-3 flex items-center justify-end gap-3">
-          <button type="button" onclick="closeModal('apply-modal')" class="px-4 py-2 text-xs font-semibold text-slate-400 hover:text-white">
+          <button type="button" onclick="closeModal('apply-modal')" class="px-4 py-2 text-xs font-semibold text-slate-600 hover:text-[#0F172A]">
             Cancel
           </button>
           <button type="submit" class="btn-primary py-2.5 px-6 text-xs">
@@ -1051,11 +959,11 @@
     <div class="modal-box p-6 sm:p-8">
       <div class="flex items-start justify-between gap-4 mb-4">
         <div>
-          <span class="text-xs font-mono font-bold uppercase text-[#507CF8] tracking-wider">Hiring Mandate Briefing</span>
-          <h3 class="text-2xl font-serif text-slate-100 mt-0.5">Speak With an Enlyst Talent Partner</h3>
-          <p class="text-xs text-slate-400 mt-0.5">15-minute confidential briefing on your role, timeline, and budget.</p>
+          <span class="text-xs font-semibold uppercase text-[#2D5BE3] tracking-wider">Hiring Mandate Briefing</span>
+          <h3 class="text-2xl font-bold text-[#0F172A] mt-0.5">Speak With an Enlyst Talent Partner</h3>
+          <p class="text-xs text-slate-600 mt-0.5">15-minute confidential briefing on your role, timeline, and budget.</p>
         </div>
-        <button onclick="closeModal('consultation-modal')" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center text-slate-300">
+        <button onclick="closeModal('consultation-modal')" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600">
           <i class="fa-solid fa-xmark"></i>
         </button>
       </div>
@@ -1063,23 +971,23 @@
       <form id="consultation-form" class="space-y-4">
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label class="block text-xs font-semibold text-slate-300 mb-1">Your Name *</label>
-            <input type="text" required placeholder="Your full name" class="w-full px-3.5 py-2.5 bg-slate-900 border border-white/10 rounded-lg text-sm text-slate-100 focus:outline-none focus:border-[#2D5BE3]">
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Your Name *</label>
+            <input type="text" required placeholder="Your full name" class="w-full px-3.5 py-2.5 rounded-lg text-sm">
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-300 mb-1">Work Email *</label>
-            <input type="email" required placeholder="name@company.com" class="w-full px-3.5 py-2.5 bg-slate-900 border border-white/10 rounded-lg text-sm text-slate-100 focus:outline-none focus:border-[#2D5BE3]">
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Work Email *</label>
+            <input type="email" required placeholder="name@company.com" class="w-full px-3.5 py-2.5 rounded-lg text-sm">
           </div>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label class="block text-xs font-semibold text-slate-300 mb-1">Company / Organisation *</label>
-            <input type="text" required placeholder="Company name" class="w-full px-3.5 py-2.5 bg-slate-900 border border-white/10 rounded-lg text-sm text-slate-100 focus:outline-none focus:border-[#2D5BE3]">
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Company / Organisation *</label>
+            <input type="text" required placeholder="Company name" class="w-full px-3.5 py-2.5 rounded-lg text-sm">
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-300 mb-1">Primary Support Needed</label>
-            <select class="w-full px-3.5 py-2.5 bg-slate-900 border border-white/10 rounded-lg text-sm text-slate-200 focus:outline-none focus:border-[#2D5BE3]">
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Primary Support Needed</label>
+            <select class="w-full px-3.5 py-2.5 rounded-lg text-sm">
               <option>Executive Search &amp; Direct Hiring</option>
               <option>Recruitment Process Outsourcing (RPO)</option>
               <option>Sniper AI™ ATS Screening License</option>
@@ -1090,7 +998,7 @@
         </div>
 
         <div class="pt-3 flex items-center justify-end gap-3">
-          <button type="button" onclick="closeModal('consultation-modal')" class="px-4 py-2 text-xs font-semibold text-slate-400 hover:text-white">
+          <button type="button" onclick="closeModal('consultation-modal')" class="px-4 py-2 text-xs font-semibold text-slate-600 hover:text-[#0F172A]">
             Cancel
           </button>
           <button type="submit" class="btn-primary py-2.5 px-6 text-xs">
