@@ -23,19 +23,37 @@ function initHeroCanvas() {
 }
 
 /* ==========================================================================
-   2. LOCKED LIGHT THEME ENFORCEMENT
+   2. AUTOMATIC BROWSER / OS THEME SYNC (prefers-color-scheme)
    ========================================================================== */
 function initThemeToggle() {
-  document.documentElement.setAttribute('data-theme', 'light');
+  const mediaQuery = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+
+  function applyBrowserTheme(isDark) {
+    const theme = isDark ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', theme);
+
+    const logos = document.querySelectorAll('#nav-brand-logo, #footer-brand-logo, .theme-adaptive-logo');
+    logos.forEach(img => {
+      img.src = theme === 'dark'
+        ? 'assets/images/logo/enlyst-primary-dark.svg'
+        : 'assets/images/logo/enlyst-primary-light.svg';
+    });
+  }
+
   try {
     localStorage.removeItem('enlyst_theme');
     localStorage.removeItem('enlyst_theme_v2');
   } catch (e) {}
 
-  const logos = document.querySelectorAll('#nav-brand-logo, #footer-brand-logo, .theme-adaptive-logo');
-  logos.forEach(img => {
-    img.src = 'assets/images/logo/enlyst-primary-light.svg';
-  });
+  applyBrowserTheme(mediaQuery ? mediaQuery.matches : false);
+
+  if (mediaQuery) {
+    if (typeof mediaQuery.addEventListener === 'function') {
+      mediaQuery.addEventListener('change', (e) => applyBrowserTheme(e.matches));
+    } else if (typeof mediaQuery.addListener === 'function') {
+      mediaQuery.addListener((e) => applyBrowserTheme(e.matches));
+    }
+  }
 }
 
 /* ==========================================================================
